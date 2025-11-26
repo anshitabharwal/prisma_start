@@ -1,43 +1,31 @@
 import { Request, Response } from "express";
 import * as userService from "../services/userServices";
 
-// ---------------- LIST USERS ----------------
 export const listUsers = async (req: Request, res: Response) => {
-  const users = await userService.getAllUsers(); // service method
-  res.render("users", { users });
+  const users = await userService.getAllUsers();
+  res.json(users);
 };
 
-// ---------------- SHOW CREATE FORM ----------------
-export const showCreateForm = (req: Request, res: Response) => {
-  res.render("userForm");
+export const getUser = async (req: Request, res: Response) => {
+  const user = await userService.getUser(Number(req.params.id));
+  res.json(user);
 };
 
-// ---------------- CREATE USER ----------------
 export const createUser = async (req: Request, res: Response) => {
   const { name, email } = req.body;
-  await userService.createUser({ name, email }); // service method
-  res.redirect("/users");
+  const newUser = await userService.createUser({ name, email });
+  res.json(newUser);
 };
 
-// ---------------- DELETE USER ----------------
+export const updateUser = async (req: Request, res: Response) => {
+  const updatedUser = await userService.updateUser(Number(req.params.id), req.body);
+  res.json(updatedUser);
+};
+
 export const deleteUser = async (req: Request, res: Response) => {
-  const id = Number(req.params.id);
-  await userService.deleteUser(id); // service method
-  res.redirect("/users");
+  const deletedUser = await userService.deleteUser(Number(req.params.id));
+  res.json({
+    message: "User deleted successfully",
+    deletedUser,
+  });
 };
-export function list(arg0: string, list: any) {
-    throw new Error("Function not implemented.");
-}
-
-export function getOne(arg0: string, getOne: any) {
-    throw new Error("Function not implemented.");
-}
-
-export function create(arg0: string, create: any) {
-    throw new Error("Function not implemented.");
-}
-
-export function update(arg0: string, update: any) {
-    throw new Error("Function not implemented.");
-}
-

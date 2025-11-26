@@ -2,17 +2,17 @@ import { PrismaClient } from "@prisma/client";
 
 const prisma = new PrismaClient();
 
-export const getAllUsers = async () => {
+export const getAllUsers =() => {
   return prisma.user.findMany();   // ❌ remove include
 };
 
-export const getUserById = async (id: number) => {
+export const getUser = (id: number) => {
   return prisma.user.findUnique({
-    where: { id },                 // ❌ remove include
+    where: { id },
   });
 };
 
-export const createUser = async (data: { name: string; email: string }) => {
+export const createUser = (data: { name: string; email: string }) => {
   return prisma.user.create({ data });
 };
 
@@ -28,3 +28,4 @@ export const deleteUser = async (id: number) => {
     where: { id },
   });
 };
+
